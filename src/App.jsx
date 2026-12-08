@@ -745,7 +745,7 @@ export default function App() {
 
   const addBench = async () => {
     if (submittingRef.current) return;
-    if (!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newDesc.trim() || !newPhotos.length) return;
+    if (!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newPhotos.length) return;
 
     // Inhaltsmoderation
     if (containsBadWords(newTitle) || containsBadWords(newDesc) || containsBadWords(newUser)) {
@@ -1214,10 +1214,10 @@ export default function App() {
           {sel.photos?.length > 0 && <div style={{ margin: "0 16px", marginTop: -14, display: "flex", flexDirection: "column", gap: 8 }}>{sel.photos.map(url => <img key={url} src={url} crossOrigin="anonymous" alt="" loading="lazy" style={{ width: "100%", height: "auto", maxHeight: 420, objectFit: "cover", display: "block", borderRadius: 16 }} />)}</div>}
           <div style={{ padding: 16 }}>
             <button onClick={() => { setCLat(sel.lat); setCLng(sel.lng); setZoom(17); goHome(); }} style={{ display: "block", width: "100%", padding: "12px 16px", borderRadius: 12, border: "none", background: T.pri, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", marginBottom: 12 }}>📍 Zeige in der Karte</button>
-            <div style={{ background: "#fff", borderRadius: 16, padding: 16, border: `1px solid ${T.brd}`, marginBottom: 12 }}>
+            {sel.description && <div style={{ background: "#fff", borderRadius: 16, padding: 16, border: `1px solid ${T.brd}`, marginBottom: 12 }}>
               <h3 style={{ margin: "0 0 6px", fontSize: 15 }}>Beschreibung</h3>
               <p style={{ margin: 0, fontSize: 13, color: T.mut, lineHeight: 1.5 }}>{sel.description}</p>
-            </div>
+            </div>}
             {detailLoading && (
               <div style={{ display: "flex", alignItems: "center", gap: 8, padding: 16 }}>
                 <div style={{ width: 16, height: 16, border: `2px solid ${T.brd}`, borderTopColor: T.pri, borderRadius: "50%", animation: "spin 1s linear infinite" }} />
@@ -1302,13 +1302,13 @@ export default function App() {
               <input type="text" placeholder="z.B. Anna M." value={newUser} onChange={e => setNewUser(e.target.value)} style={inp} /></div>
             <div><label style={{ fontSize: 12, fontWeight: 600, color: T.mut, marginBottom: 4, display: "block" }}>Name der Bank *</label>
               <input type="text" placeholder="z.B. Sonnenbank am See" value={newTitle} onChange={e => setNewTitle(e.target.value)} style={inp} /></div>
-            <div><label style={{ fontSize: 12, fontWeight: 600, color: T.mut, marginBottom: 4, display: "block" }}>Beschreibung *</label>
+            <div><label style={{ fontSize: 12, fontWeight: 600, color: T.mut, marginBottom: 4, display: "block" }}>Beschreibung (optional)</label>
               <textarea placeholder="Was macht sie besonders?" value={newDesc} onChange={e => setNewDesc(e.target.value)} style={{ ...inp, minHeight: 60, resize: "vertical" }} /></div>
             <div><label style={{ fontSize: 12, fontWeight: 600, color: T.mut, marginBottom: 4, display: "block" }}>Fotos * (max. {MAX_PHOTOS})</label>
               <PhotoPicker photos={newPhotos} onAdd={addPhotos(newPhotos, setNewPhotos)} onRemove={removePhoto(setNewPhotos)} /></div>
             <div><label style={{ fontSize: 12, fontWeight: 600, color: T.mut, marginBottom: 4, display: "block" }}>Bewertung *</label>
               <Stars rating={newRating} size={28} interactive onRate={setNewRating} /></div>
-            <button onClick={addBench} disabled={!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newDesc.trim() || !newPhotos.length || submitting} style={{ padding: 12, borderRadius: 12, border: "none", background: T.pri, color: "#fff", fontSize: 14, fontWeight: 600, cursor: submitting ? "not-allowed" : "pointer", opacity: (!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newDesc.trim() || !newPhotos.length || submitting) ? .5 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: "100%" }}>{submitting && <span style={{ display: "inline-block", width: 16, height: 16, border: "2px solid rgba(255,255,255,.3)", borderTopColor: "#fff", borderRadius: "50%", animation: "spin 1s linear infinite" }} />}{submitting ? "Wird gespeichert..." : "Eintragen ✓"}</button>
+            <button onClick={addBench} disabled={!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newPhotos.length || submitting} style={{ padding: 12, borderRadius: 12, border: "none", background: T.pri, color: "#fff", fontSize: 14, fontWeight: 600, cursor: submitting ? "not-allowed" : "pointer", opacity: (!newTitle.trim() || !newUser.trim() || !newPos || !newRating || !newPhotos.length || submitting) ? .5 : 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: "100%" }}>{submitting && <span style={{ display: "inline-block", width: 16, height: 16, border: "2px solid rgba(255,255,255,.3)", borderTopColor: "#fff", borderRadius: "50%", animation: "spin 1s linear infinite" }} />}{submitting ? "Wird gespeichert..." : "Eintragen ✓"}</button>
           </div>
         </div>
       )}
